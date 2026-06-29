@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+:root {
+    --bg-deep: #121019;       /* Charcoal background */
+    --card-bg: #1e1b26;       /* Latar kad */
+    --text-main: #f0f0f0;     /* Putih lembut */
+    --accent-purple: #8a2be2; /* Ungu untuk border & text active */
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    text-align: center; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Navigasi */
+.navbar {
+    width: 100%;
+    padding: 30px 0;
+    border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+    background: rgba(18, 16, 25, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-logo { font-size: 1.5rem; font-weight: 600; letter-spacing: 2px; color: #ffffff; }
+.nav-links { display: flex; gap: 40px; }
+.nav-links a { color: var(--text-main); text-decoration: none; font-size: 1.1rem; transition: 0.3s; }
+.nav-links a.active { color: var(--accent-purple); border-bottom: 2px solid var(--accent-purple); }
+
+/* Gambar Profil Glowing */
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--accent-purple);
+    box-shadow: 0 0 25px var(--accent-purple);
+    margin: 30px 0;
+}
+
+/* Kotak Utama / Kad */
+.container, .card {
+    background-color: var(--card-bg);
+    border: 2px solid var(--accent-purple);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 700px;
+    margin: 20px auto;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(138, 43, 226, 0.15);
+}
+
+.resume-block { margin-bottom: 30px; }
+
+/* Jadual */
+table {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th { color: var(--accent-purple); padding: 10px; text-align: center; }
+td { padding: 10px; border-bottom: 1px solid #333; text-align: center; }
+
+footer { margin-top: 50px; color: #888; font-size: 0.8rem; }
+/* --- Tambahan: Gaya Borang untuk Contact.html --- */
+
+/* Memastikan grid borang kemas */
+.form-grid-layout { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px; 
+    margin-top: 20px; 
+}
+
+/* Responsif untuk skrin kecil (Handphone) */
+@media (max-width: 600px) {
+    .form-grid-layout { grid-template-columns: 1fr; }
+}
+
+.form-group { 
+    margin-bottom: 25px; 
+    text-align: left; 
+}
+
+.form-group label { 
+    display: block; 
+    margin-bottom: 8px; 
+    color: var(--text-main); 
+    font-weight: 500;
+}
+
+/* Gaya Input Box yang "Mahal" */
+input[type="text"], 
+input[type="email"], 
+input[type="password"], 
+input[type="date"],
+input[type="file"] {
+    width: 100%; 
+    padding: 12px; 
+    border-radius: 10px; 
+    border: 1px solid #444; 
+    background: #2a2633; 
+    color: white;
+    box-sizing: border-box; /* Penting supaya padding tak rosakkan layout */
+}
+
+input:focus {
+    border-color: var(--accent-purple);
+    outline: none;
+    box-shadow: 0 0 5px var(--accent-purple);
+}
+
+/* Gaya Radio & Checkbox */
+.gender-inline { display: flex; gap: 20px; align-items: center; margin-top: 5px; }
+
+/* Butang Send Submission */
+.submit-btn {
+    background: var(--accent-purple); 
+    color: white; 
+    border: none; 
+    padding: 15px 40px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    font-weight: 600; 
+    font-size: 1rem;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.submit-btn:hover {
+    background: #7020c0;
+    transform: scale(1.05);
+}
+
+/* Mesej Ralat */
+.error-message { 
+    color: #ff5e5e; 
+    font-size: 0.75rem; 
+    display: block; 
+    margin-top: 5px; 
+}
